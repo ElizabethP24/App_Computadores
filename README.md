@@ -1,10 +1,11 @@
-# App Empleados
+# App Computadores
 
-Esta aplicación es un sistema de gestión de empleados y ventas desarrollada con Laravel. Permite administrar empleados, registrar ventas y visualizar información relevante de manera sencilla y eficiente.
+Esta aplicación es un sistema de gestión para venta de computadores desarrollada con Laravel. Permite administrar el inventario de computadores, gestionar empleados, registrar ventas y visualizar información relevante de manera sencilla y eficiente.
 
 ## Características principales
-- Gestión de empleados: crear, listar.
-- Gestión de ventas: registrar y listar ventas.
+- Gestión de computadores: crear, listar, editar y eliminar inventario de equipos.
+- Gestión de empleados: crear y listar personal de ventas.
+- Gestión de ventas: registrar y listar ventas de computadores.
 - Dashboard principal con resumen de información relevante.
 - Interfaz web amigable utilizando Blade.
 - Base de datos SQLite lista para pruebas y desarrollo.
@@ -12,8 +13,9 @@ Esta aplicación es un sistema de gestión de empleados y ventas desarrollada co
 - Visualización de gráficos estadísticos.
 
 ## Páginas principales
-- **Dashboard:** Página principal con resumen de empleados, ventas y gráficos.
-- **Empleados:** Listado, creación de empleados,generación de reportes en PDF.
+- **Dashboard:** Página principal con resumen de computadores, empleados, ventas y gráficos.
+- **Computadores:** Gestión completa del inventario de equipos (CRUD).
+- **Empleados:** Listado, creación de empleados, generación de reportes en PDF.
 - **Ventas:** Registro y lista de ventas, generación de reportes en PDF.
 
 ## Paquetes utilizados
@@ -21,18 +23,18 @@ Esta aplicación es un sistema de gestión de empleados y ventas desarrollada co
 - **laraveldaily/laravel-charts** Visualización de gráficos y estadísticas.
 
 ## Estructura del proyecto
-- `app/Models/`: Modelos Eloquent (`Empleado`, `User`, `Venta`).
+- `app/Models/`: Modelos Eloquent (`Computador`, `Empleado`, `User`, `Venta`).
 - `app/Http/Controllers/`: Controladores para manejar la lógica de negocio.
 - `resources/views/`: Vistas Blade para la interfaz de usuario.
 - `routes/web.php`: Definición de rutas web.
 - `database/migrations/`: Migraciones para la estructura de la base de datos.
-- `database/seeders/`: Seeders para poblar la base de datos con datos de ejemplo.
+- `database/seeders/`: Seeders para poblar la base de datos de computadores con datos de ejemplo.
 
 ## Instalación y configuración
 1. **Clona el repositorio**
    ```bash
    git clone <url-del-repositorio>
-   cd App_Empleados
+   cd App_Computadores
    ```
 2. **Instala dependencias**
    ```bash
@@ -56,8 +58,9 @@ Esta aplicación es un sistema de gestión de empleados y ventas desarrollada co
    ```
 
 ## Uso de la aplicación
-- Accede a la aplicación en [http://localhost:8000](http://localhost:8000).
-- Navega por las secciones de Dashboard, Empleados y Ventas para gestionar la información y visualizar reportes.
+- Accede a la aplicación en [http://localhost:8000]
+- Navega por las secciones de Dashboard, Computadores, Empleados y Ventas para gestionar el inventario, personal y ventas.
+- Utiliza la sección de Computadores para administrar el inventario de equipos disponibles.
 
 ## Notas adicionales
 - El archivo `public/documents/ventas.pdf` es un ejemplo de documento generado.
@@ -73,3 +76,4 @@ routes/web.php        # Rutas web
 
 ## Créditos
 Desarrollado por ElizabethP24.
+
