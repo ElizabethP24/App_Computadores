@@ -15,7 +15,6 @@ class EmpleadoController extends Controller
     public function index()
         {
             $empleados = Empleado::all();
-
             $porDepto = $this->promedioPorDepartamento($empleados);
             $deptMayor = $this->departamentoMayorPromedio($porDepto);
             $encimaPromedio = $this->empleadosEncimaPromedio($empleados, $porDepto);
@@ -24,7 +23,6 @@ class EmpleadoController extends Controller
             foreach ($empleados as $e) {
                 $empleadosPorDepto[$e->departamento] = ($empleadosPorDepto[$e->departamento] ?? 0) + 1;
             }
-
             $empleadosPorDeptoChartOptions = [
                 'chart_title'        => 'Empleados por Departamento',
                 'chart_type'         => 'bar',
@@ -76,12 +74,11 @@ class EmpleadoController extends Controller
         {
             $validated = $request->validate([
                 'nombre' => 'required|string|max:100',
+                'documento' => 'required|numeric|digits:10|unique:empleados',
                 'salario' => 'required|numeric|min:0',
                 'departamento' => 'required|string|max:100',
             ]);
-
             Empleado::create($validated);
-
             return redirect()->route('empleados.index')->with('success', 'Empleado creado correctamente');
         }
 
@@ -119,7 +116,6 @@ class EmpleadoController extends Controller
             foreach ($empleados as $e) {
                 if ($e->salario > ($porDepto[$e->departamento] ?? 0)) {
                     $out[] = $e;
-                    // Limitar a 5 resultados
                     if (count($out) >= 5) {
                         break;
                     }
@@ -131,20 +127,15 @@ class EmpleadoController extends Controller
         public function exportarPdf()
         {
             $empleados = Empleado::all();
-
             $options = new Options();
             $options->set('defaultFont', 'DejaVu Sans');
             $dompdf = new Dompdf($options);
-
             $html = view('empleados.pdf', compact('empleados'))->render();
-
             $dompdf->loadHtml($html);
             $dompdf->setPaper('A4', 'landscape');
             $dompdf->render();
-
             $output = $dompdf->output();
             file_put_contents(public_path('documents/empleados.pdf'), $output);
-
             return response()->download(public_path('documents/empleados.pdf'));
         }
 }

@@ -7,7 +7,7 @@ use HasFactory;
 
 class Empleado extends Model
 {
-    protected $fillable = ['nombre', 'salario', 'departamento'];
+    protected $fillable = ['nombre','documento', 'salario', 'departamento'];
 
     //Calcular salario neto en Colombia (ejemplo simple: aplica salud 4%, pension 4%, retención 10% si aplica)
     public static function salarioNeto(float $salarioBruto): array {
@@ -23,5 +23,4 @@ class Empleado extends Model
             'salario_neto' => $neto
         ];
     }
-
 }

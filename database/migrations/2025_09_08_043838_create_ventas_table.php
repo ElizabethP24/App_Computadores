@@ -15,12 +15,12 @@ return new class extends Migration
     $table->id('codigo');
 
     // Datos del cliente
-    $table->string('documento_cliente');   // cédula/NIT u otro identificador
-    $table->string('nombre_cliente');      // nombre completo del cliente
+    $table->integer('documento_cliente');
+    $table->string('nombre_cliente');
 
     // Relación con computador
-    $table->unsignedBigInteger('id_computador'); // FK a la tabla computadores
-    $table->foreign('id_computador')->references('id')->on('computadores')->onDelete('cascade');
+    $table->unsignedBigInteger('computador');
+    $table->foreign('computador')->on('computadores')->references('id')->onDelete('cascade');
 
     // Detalles de la venta
     $table->integer('cantidad');

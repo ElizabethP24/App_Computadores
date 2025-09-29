@@ -10,7 +10,6 @@ class FrontController extends Controller
 {
     public function index()
     {
-        // === Graficas ===
         $empleadosPorDepto = [
             'chart_title'        => 'Empleados por Departamento',
             'chart_type'         => 'bar',
@@ -30,12 +29,12 @@ class FrontController extends Controller
             'aggregate_field'    => 'salario',
         ];
 
-        $ventasPorProducto = [
-            'chart_title'        => 'Ventas por Producto',
+        $ventasPorComputador = [
+            'chart_title'        => 'Ventas por Computador',
             'chart_type'         => 'line',
             'report_type'        => 'group_by_string',
             'model'              => 'App\Models\Venta',
-            'group_by_field'     => 'producto',
+            'group_by_field'     => 'computador',
             'aggregate_function' => 'sum',
             'aggregate_field'    => 'cantidad',
         ];
@@ -52,15 +51,14 @@ class FrontController extends Controller
 
         $chartEmpleadosDepto = new LaravelChart($empleadosPorDepto);
         $chartSalarioDepto = new LaravelChart($salarioDepto);
-        $chartVentasProducto = new LaravelChart($ventasPorProducto);
+        $chartVentasComputador = new LaravelChart($ventasPorComputador);
         $chartVentasMes = new LaravelChart($ventasPorMes);
 
         return view('dashboard', compact(
             'chartEmpleadosDepto',
             'chartSalarioDepto',
-            'chartVentasProducto',
+            'chartVentasComputador',
             'chartVentasMes'
         ));
-
-}
+    }
 }

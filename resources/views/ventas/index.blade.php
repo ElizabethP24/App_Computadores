@@ -38,13 +38,13 @@
 
 <div class="row">
 
-    <!-- Producto más vendido -->
+    <!-- Computador más vendido -->
     <div class="col-xl-6 col-md-12 mb-4">
         <div class="card shadow h-100 p-3 bg-light">
             <h5 class="text-info mb-3">
-                <i class="fas fa-star"></i> Producto más vendido
+                <i class="fas fa-star"></i> Computador más vendido
             </h5>
-            <strong class="h5">{{ $productoTop ?? 'Ninguno' }}</strong>
+            <strong class="h5">{{ $computadorTop ?? 'Ninguno' }}</strong>
         </div>
     </div>
 
@@ -84,8 +84,9 @@
                         <thead class="table-light">
                             <tr>
                                 <th>Código</th>
-                                <th>Cliente</th>
-                                <th>Producto</th>
+                                <th>Documento Cliente</th>
+                                <th>Nombre Cliente</th>
+                                <th>Computador</th>
                                 <th>Cantidad</th>
                                 <th>Precio</th>
                                 <th>Total</th>
@@ -96,8 +97,9 @@
                             @foreach($ventas as $v)
                                 <tr>
                                     <td>{{ $v->codigo }}</td>
-                                    <td>{{ $v->cliente }}</td>
-                                    <td>{{ $v->producto }}</td>
+                                    <td>{{ $v->documento_cliente }}</td>
+                                    <td>{{ $v->nombre_cliente }}</td>
+                                    <td>{{ $v->computadorRel->nombre ?? 'Computador eliminado' }}</td>
                                     <td>{{ $v->cantidad }}</td>
                                     <td>${{ number_format($v->precio, 0, ',', '.') }}</td>
                                     <td>${{ number_format($v->cantidad * $v->precio, 0, ',', '.') }}</td>
@@ -115,7 +117,7 @@
     <div class="col-lg-5">
         <div class="card shadow mb-4">
             <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">Ventas por producto</h6>
+                <h6 class="m-0 font-weight-bold text-primary">Ventas por computador</h6>
             </div>
             <div class="card-body">
                 {!! $chart->renderHtml() !!}
@@ -135,16 +137,20 @@
             </div>
             <div class="modal-body">
                 <div class="mb-3">
-                    <label class="form-label">Cliente</label>
-                    <input name="cliente" class="form-control" required>
+                    <label class="form-label">Documento Cliente</label>
+                    <input type="number" name="documento_cliente" class="form-control" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Producto</label>
-                    <input name="producto" class="form-control" required>
+                    <label class="form-label">Nombre Cliente</label>
+                    <input type="text" name="nombre_cliente" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Código Computador</label>
+                    <input type="number" name="computador" class="form-control" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Cantidad</label>
-                    <input name="cantidad" type="number" class="form-control" required>
+                    <input type="number" name="cantidad" class="form-control" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Precio Unitario</label>

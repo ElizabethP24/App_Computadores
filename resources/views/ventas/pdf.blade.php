@@ -17,7 +17,7 @@
                 <tr>
                     <th>Código</th>
                     <th>Cliente</th>
-                    <th>Producto</th>
+                    <th>Computador</th>
                     <th>Cantidad</th>
                     <th>Precio</th>
                     <th>Total</th>
@@ -29,7 +29,7 @@
                 <tr>
                     <td>{{ $v->codigo }}</td>
                     <td>{{ $v->cliente }}</td>
-                    <td>{{ $v->producto }}</td>
+                    <td>{{ $v->computador }}</td>
                     <td>{{ $v->cantidad }}</td>
                     <td>${{ number_format($v->precio, 0, ',', '.') }}</td>
                     <td>${{ number_format($v->cantidad * $v->precio, 0, ',', '.') }}</td>

@@ -15,9 +15,9 @@
     <!-- Cards de computadores -->
     <div class="row justify-content-center">
         @foreach($computadores as $c)
-            <div class="col-md-3 mb-4"> {{-- Antes col-md-4 --}}
+            <div class="col-md-3 mb-4">
                 <div class="card shadow h-100">
-                    <img src="{{ $c->imagen_url }}" class="card-img-top" alt="{{ $c->nombre }}" style="height:180px; object-fit:cover;">
+                    <img src="{{ $c->imagen_url }}" class="card-img-top mx-auto d-block" alt="{{ $c->nombre }}" style="height:180px;width:200px;object-fit:cover;">
                     <div class="card-body text-center">
                         <h5 class="card-title">{{ $c->nombre }}</h5>
                         <p class="mb-1"><small class="text-muted">{{ $c->marca }} {{ $c->modelo }}</small></p>
@@ -81,7 +81,7 @@
     </div>
 </div>
 
-{{-- Crear --}}
+{{-- Modal Crear--}}
 <div class="modal fade" id="crearComputadorModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <form action="{{ url('/computadores/store') }}" method="POST" enctype="multipart/form-data" class="modal-content">
@@ -143,7 +143,7 @@
     </div>
 </div>
 
-{{-- Modal Ver (debe ir dentro del foreach, como Editar y Eliminar) --}}
+{{-- Modal Ver --}}
 @foreach($computadores as $c)
     <div class="modal fade" id="verComputadorModal{{ $c->id }}" tabindex="-1" aria-labelledby="verComputadorLabel{{ $c->id }}" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -175,7 +175,6 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editarComputadorModal{{ $c->id }}">Editar</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                 </div>
             </div>
@@ -183,7 +182,7 @@
     </div>
 @endforeach
 
-{{-- Editar y Eliminar: renderizamos fuera de la tabla con un loop --}}
+{{-- Modal Editar y Eliminar --}}
 @foreach($computadores as $c)
     {{-- Editar --}}
     <div class="modal fade" id="editarComputadorModal{{ $c->id }}" tabindex="-1" aria-hidden="true">

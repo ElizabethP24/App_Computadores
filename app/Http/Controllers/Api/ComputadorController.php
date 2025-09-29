@@ -21,8 +21,6 @@ class ComputadorController extends Controller
     public function index()
     {
         $computadores = Computador::all();
-
-        // Normalizar URL de imagen para la vista (si es URL externa se usa tal cual, si es path se usa storage)
         foreach ($computadores as $c) {
             if ($c->imagen) {
                 if (preg_match('/^https?:\/\//', $c->imagen)) {
@@ -31,7 +29,7 @@ class ComputadorController extends Controller
                     $c->imagen_url = asset('storage/' . $c->imagen);
                 }
             } else {
-                $c->imagen_url = asset('images/default-computer.png'); // agrega un placeholder en public/images
+                $c->imagen_url = asset('images/default-computer.png');
             }
         }
         return view('computadores.index', compact('computadores'));

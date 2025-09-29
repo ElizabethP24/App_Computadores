@@ -13,10 +13,10 @@
         <div class="col-xl-6 col-lg-6 mb-4">
             <div class="card border-left-primary shadow h-100 py-2" style="min-height: 450px;">
                 <div class="card-header py-3">
-                    <h6 class="m-0 font-weight-bold text-primary">Ventas por Producto</h6>
+                    <h6 class="m-0 font-weight-bold text-primary">Ventas por computadores</h6>
                 </div>
                 <div class="card-body">
-                    {!! $chartVentasProducto->renderHtml() !!}
+                    {!! $chartVentasComputador->renderHtml() !!}
                 </div>
             </div>
         </div>
@@ -60,8 +60,8 @@
 @endsection
 
 @section('javascript')
-    {!! $chartVentasProducto->renderChartJsLibrary() !!}
-    {!! $chartVentasProducto->renderJs() !!}
+    {!! $chartVentasComputador->renderChartJsLibrary() !!}
+    {!! $chartVentasComputador->renderJs() !!}
     {!! $chartVentasMes->renderJs() !!}
     {!! $chartEmpleadosDepto->renderJs() !!}
     {!! $chartSalarioDepto->renderJs() !!}

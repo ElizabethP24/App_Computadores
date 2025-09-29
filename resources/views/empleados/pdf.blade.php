@@ -16,6 +16,7 @@
         <thead>
             <tr>
                 <th>Nombre</th>
+                <th>Documento</th>
                 <th>Departamento</th>
                 <th>Salario</th>
             </tr>
@@ -24,6 +25,7 @@
             @foreach($empleados as $e)
             <tr>
                 <td>{{ $e->nombre }}</td>
+                <td>{{ $e->documento }}</td>
                 <td>{{ $e->departamento }}</td>
                 <td>${{ number_format($e->salario, 0, ',', '.') }}</td>
             </tr>

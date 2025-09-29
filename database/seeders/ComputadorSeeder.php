@@ -13,6 +13,6 @@ class ComputadorSeeder extends Seeder
      */
     public function run(): void
     {
-        Computador::factory()->count(3)->create();
+        Computador::factory()->count(2)->create();
     }
 }

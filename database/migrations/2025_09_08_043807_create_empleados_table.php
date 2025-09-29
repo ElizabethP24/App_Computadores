@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('empleados', function (Blueprint $table) {
         $table->id();
         $table->string('nombre');
-        $table->string('documento')->unique();
+        $table->integer('documento')->unique();
         $table->decimal('salario', 12, 2);
         $table->string('departamento');
         $table->timestamps();

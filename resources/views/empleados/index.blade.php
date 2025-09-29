@@ -63,6 +63,7 @@
                         <thead>
                             <tr>
                                 <th>Nombre</th>
+                                <th>Documento</th>
                                 <th>Departamento</th>
                                 <th>Salario</th>
                             </tr>
@@ -71,6 +72,7 @@
                             @foreach($top5 as $emp)
                                 <tr>
                                     <td>{{ $emp->nombre }}</td>
+                                    <td>{{ $emp->documento }}</td>
                                     <td>{{ $emp->departamento }}</td>
                                     <td>${{ number_format($emp->salario, 0, ',', '.') }}</td>
                                 </tr>
@@ -99,6 +101,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th>Nombre</th>
+                                <th>Documento</th>
                                 <th>Salario</th>
                                 <th>Departamento</th>
                             </tr>
@@ -107,6 +110,7 @@
                             @foreach($empleados as $e)
                                 <tr>
                                     <td>{{ $e->nombre }}</td>
+                                    <td>{{ $e->documento }}</td>
                                     <td>${{ number_format($e->salario, 0, ',', '.') }}</td>
                                     <td>{{ $e->departamento }}</td>
                                 </tr>
@@ -145,8 +149,20 @@
                     <input type="text" name="nombre" class="form-control" required>
                 </div>
                 <div class="mb-3">
+                    <label class="form-label">Documento</label>
+                    <input type="number" name="documento" class="form-control" required>
+                </div>
+                <div class="mb-3">
                     <label class="form-label">Departamento</label>
-                    <input type="text" name="departamento" class="form-control" required>
+                    <select name="departamento" class="form-select" required>
+                        <option value="Ventas">Ventas</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Tecnología">Tecnología</option>
+                        <option value="Talento Humano">Talento Humano</option>
+                        <option value="Finanzas">Finanzas</option>
+                        <option value="Atención al Cliente">Atención al Cliente</option>
+                        <option value="Operaciones">Operaciones</option>
+                    </select>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Salario</label>
